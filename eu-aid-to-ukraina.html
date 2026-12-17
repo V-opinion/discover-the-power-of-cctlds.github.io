@@ -103,17 +103,9 @@
       display: inline-block;
     }
 
-    .swatch-budget {
-      background: var(--eu-blue);
-    }
-
-    .swatch-defense {
-      background: var(--defense-red);
-    }
-
-    .swatch-ukraine {
-      background: var(--ukraine-gold);
-    }
+    .swatch-budget { background: var(--eu-blue); }
+    .swatch-defense { background: var(--defense-red); }
+    .swatch-ukraine { background: var(--ukraine-gold); }
 
     .controls {
       display: flex;
@@ -142,10 +134,7 @@
       transition: all 0.15s ease;
     }
 
-    button:hover {
-      background: #e8eaed;
-    }
-
+    button:hover { background: #e8eaed; }
     button.active {
       background: var(--eu-blue);
       color: #ffffff;
@@ -158,7 +147,6 @@
       font-weight: 600;
     }
 
-    /* X-Axel Rubrik */
     .x-axis-header {
       display: grid;
       grid-template-columns: 320px 1fr;
@@ -196,7 +184,6 @@
       color: var(--text-muted);
     }
 
-    /* Stapelrader */
     .chart-body {
       display: flex;
       flex-direction: column;
@@ -214,9 +201,7 @@
       border-bottom: 1px solid #eceff1;
     }
 
-    .chart-row:last-child {
-      border-bottom: none;
-    }
+    .chart-row:last-child { border-bottom: none; }
 
     .state-info {
       display: flex;
@@ -244,37 +229,13 @@
       display: inline-block;
     }
 
-    .badge-nato-yes {
-      background: var(--nato-yes-bg);
-      color: var(--nato-yes-text);
-    }
+    .badge-nato-yes { background: var(--nato-yes-bg); color: var(--nato-yes-text); }
+    .badge-nato-no { background: var(--nato-no-bg); color: var(--nato-no-text); }
+    .badge-tld { background: var(--tld-bg); color: var(--tld-text); }
+    .badge-budget { background: #eef2ff; color: #1e3a8a; }
+    .badge-defense { background: #fef2f2; color: #991b1b; }
+    .badge-ukraine { background: #fffbeb; color: #92400e; }
 
-    .badge-nato-no {
-      background: var(--nato-no-bg);
-      color: var(--nato-no-text);
-    }
-
-    .badge-tld {
-      background: var(--tld-bg);
-      color: var(--tld-text);
-    }
-
-    .badge-budget {
-      background: #eef2ff;
-      color: #1e3a8a;
-    }
-
-    .badge-defense {
-      background: #fef2f2;
-      color: #991b1b;
-    }
-
-    .badge-ukraine {
-      background: #fffbeb;
-      color: #92400e;
-    }
-
-    /* Tre staplar sida vid sida */
     .bars-stack {
       display: flex;
       flex-direction: column;
@@ -326,17 +287,9 @@
       white-space: nowrap;
     }
 
-    .val-budget {
-      color: var(--eu-blue);
-    }
-
-    .val-defense {
-      color: var(--defense-red);
-    }
-
-    .val-ukraine {
-      color: #b45309;
-    }
+    .val-budget { color: var(--eu-blue); }
+    .val-defense { color: var(--defense-red); }
+    .val-ukraine { color: #b45309; }
 
     .eu-footer {
       margin-top: 18px;
@@ -347,19 +300,10 @@
     }
 
     @media (max-width: 780px) {
-      .x-axis-header {
-        grid-template-columns: 1fr;
-      }
-      .x-axis-scale {
-        display: none;
-      }
-      .chart-row {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .bar-value {
-        min-width: 135px;
-      }
+      .x-axis-header { grid-template-columns: 1fr; }
+      .x-axis-scale { display: none; }
+      .chart-row { grid-template-columns: 1fr; gap: 8px; }
+      .bar-value { min-width: 135px; }
     }
   </style>
 </head>
@@ -372,7 +316,7 @@
   </div>
 
   <div class="eu-institution-banner">
-    <strong>EU-institutioner (2026):</strong> Utöver medlemsstaternas egna bilaterala bidrag har EU-institutionerna anslagit och utbetalat <strong>34,92 mdr €</strong> under 2026 (inom ramen för Ukrainafaciliteten och EU:s Ukraina-stöd­lån på 90 mdr € för 2026–2027, där Ungern, Slovakien och Tjeckien står utanför).
+    <strong>EU-institutioner (2026):</strong> Utöver medlemsstaternas egna bilaterala bidrag har EU-institutionerna anslagit och utbetalat <strong>34,92 mdr €</strong> under 2026 (inom ramen för Ukrainafaciliteten och EU:s Ukraina-stödlån på 90 mdr € för 2026–2027, där Ungern, Slovakien och Tjeckien står utanför).
   </div>
 
   <div class="legend-bar">
@@ -420,3 +364,6 @@
     </div>
   </div>
 
+  <div class="chart-body" id="chartBody"></div>
+
+  <div class="eu-footer">
