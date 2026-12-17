@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EU-27 Side-by-Side Comparison: Central Budgets vs. Defense Spending</title>
+  <style>
+    :root {
+      --eu-blue: #003399;
+      --eu-blue-light: #1a56db;
+      --defense-red: #b91c1c;
+      --defense-red-light: #dc2626;
+      --nato-yes-bg: #e6f4ea;
+      --nato-yes-text: #137333;
+      --nato-no-bg: #fce8e6;
+      --nato-no-text: #c5221f;
+      --tld-bg: #e8f0fe;
+      --tld-text: #1967d2;
+      --border-color: #dadce0;
+      --text-main: #202124;
+      --text-muted: #5f6368;
+      --bg-card: #ffffff;
+      --bg-page: #f8f9fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 20px;
+      line-height: 1.4;
+    }
+
+    .eu-widget-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .eu-header {
+      border-bottom: 2px solid var(--eu-blue);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .eu-header h2 {
+      font-size: 1.35rem;
+      color: var(--eu-blue);
+      margin-bottom: 6px;
+    }
+
+    .eu-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: #f8f9fa;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .swatch-budget {
+      background: var(--eu-blue);
+    }
+
+    .swatch-defense {
+      background: var(--defense-red);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      background: #f1f3f4;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #e8eaed;
+    }
+
+    button.active {
+      background: var(--eu-blue);
+      color: #ffffff;
+      border-color: var(--eu-blue);
+    }
+
+    .summary-stats {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* X-Axis Header */
+    .x-axis-header {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      align-items: end;
+      border-bottom: 2px solid #3c4043;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .y-axis-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .x-axis-scale {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .x-axis-label {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--eu-blue);
+      margin-bottom: 4px;
+    }
+
+    .x-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Chart Rows */
+    .chart-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 2px solid #3c4043;
+      padding-left: 12px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 296px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eceff1;
+    }
+
+    .chart-row:last-child {
+      border-bottom: none;
+    }
+
+    .state-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .state-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .state-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.73rem;
+    }
+
+    .badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .badge-nato-yes {
+      background: var(--nato-yes-bg);
+      color: var(--nato-yes-text);
+    }
+
+    .badge-nato-no {
+      background: var(--nato-no-bg);
+      color: var(--nato-no-text);
+    }
+
+    .badge-tld {
+      background: var(--tld-bg);
+      color: var(--tld-text);
+    }
+
+    .badge-budget {
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+
+    .badge-defense {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    /* Side-by-Side / Dual Bars Container */
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .bar-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .bar-track {
+      flex-grow: 1;
+      background: #f1f3f4;
+      height: 15px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill-budget {
+      height: 100%;
+      background: linear-gradient(90deg, var(--eu-blue), var(--eu-blue-light));
+      border-radius: 3px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill-defense {
+      height: 100%;
+      background: linear-gradient(90deg, var(--defense-red), var(--defense-red-light));
+      border-radius: 3px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-value {
+      min-width: 125px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .val-budget {
+      color: var(--eu-blue);
+    }
+
+    .val-defense {
+      color: var(--defense-red);
+    }
+
+    .eu-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 740px) {
+      .x-axis-header {
+        grid-template-columns: 1fr;
+      }
+      .x-axis-scale {
+        display: none;
+      }
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .bar-value {
+        min-width: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="eu-widget-container">
+  <div class="eu-header">
+    <h2>European Union (EU-27): Central Government Budgets vs. Defense Spending</h2>
+    <p>Side-by-side comparison of all 27 EU Member States (Y-Axis) across Central Government Budgets and Defense Expenditure in Billion € (X-Axis), with NATO membership and functional ccTLDs.</p>
+  </div>
+
+  <div class="legend-bar">
+    <div class="legend-item">
+      <span class="swatch swatch-budget"></span>
+      <span>Central Government Budget (€B — Eurostat S.1311)</span>
+    </div>
+    <div class="legend-item">
+      <span class="swatch swatch-defense"></span>
+      <span>Defense Spending (€B — NATO / EDA 2025–2026)</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="btn-group" id="sortGroup">
+      <button class="active" onclick="setSort('budget', this)">Sort: Central Budget</button>
+      <button onclick="setSort('defense', this)">Sort: Defense Spending</button>
+      <button onclick="setSort('share', this)">Sort: Defense % of Budget</button>
+      <button onclick="setSort('alpha', this)">Sort: A–Z</button>
+    </div>
+    <div class="btn-group" id="filterGroup">
+      <button class="active" onclick="setFilter('all', this)">All 27 States</button>
+      <button onclick="setFilter('nato', this)">NATO (23)</button>
+      <button onclick="setFilter('non-nato', this)">Non-NATO (4)</button>
+    </div>
+    <div class="summary-stats" id="summaryStats">Showing 27 of 27 EU Member States</div>
+  </div>
+
+  <div class="x-axis-header">
+    <div class="y-axis-title">EU Member State (Y-Axis)</div>
+    <div class="x-axis-scale">
+      <div class="x-axis-label">European Union (EU) — Expenditure in Billion € (X-Axis) &rarr;</div>
+      <div class="x-ticks">
+        <span>€0B</span>
+        <span>€200B</span>
+        <span>€400B</span>
+        <span>€600B</span>
+        <span>€800B</span>
+        <span>€1,000B</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-body" id="chartBody"></div>
+
+  <div class="eu-footer">
+    <strong>Sources &amp; Methodology:</strong> Central government budgets reflect annual central government expenditure (Eurostat Sector S.1311, excluding separate regional/municipal budgets and social security funds). Defense expenditure reflects 2025–2026 national defense spending reported by NATO and the European Defence Agency (EDA). All 27 EU member states operate an active, functional ccTLD alongside <strong>.eu</strong>.
+  </div>
+</div>
+
+<script>
+  const euStates = [
+    { name: "Germany", nato: true, natoYear: 1955, cctld: ".de", budgetB: 562.5, defenseB: 108.2 },
+    { name: "France", nato: true, natoYear: 1949, cctld: ".fr", budgetB: 835.4, defenseB: 68.5 },
+    { name: "Italy", nato: true, natoYear: 1949, cctld: ".it", budgetB: 632.8, defenseB: 48.3 },
+    { name: "Poland", nato: true, natoYear: 1999, cctld: ".pl", budgetB: 215.6, defenseB: 44.5 },
+    { name: "Spain", nato: true, natoYear: 1982, cctld: ".es", budgetB: 318.4, defenseB: 33.1 },
+    { name: "Netherlands", nato: true, natoYear: 1949, cctld: ".nl", budgetB: 325.1, defenseB: 26.1 },
+    { name: "Sweden", nato: true, natoYear: 2024, cctld: ".se", budgetB: 158.9, defenseB: 16.5 },
+    { name: "Denmark", nato: true, natoYear: 1949, cctld: ".dk", budgetB: 142.6, defenseB: 14.9 },
